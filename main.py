@@ -128,10 +128,11 @@ class KharchaApp(App):
     def card_row(self, naam, naam_rang, raqam_size=64):
         row = BoxLayout(orientation="horizontal", size_hint_y=None, height=105)
         left = Label(text=naam, font_size=56, bold=True, color=naam_rang,
-                     halign="left", valign="middle")
+                     size_hint_x=0.34, halign="left", valign="middle")
         left.bind(size=left.setter("text_size"))
         right = Label(text="", font_size=raqam_size, bold=True, color=naam_rang,
-                      halign="right", valign="middle")
+                      size_hint_x=0.66, halign="right", valign="middle",
+                      max_lines=1)
         right.bind(size=right.setter("text_size"))
         row.add_widget(left)
         row.add_widget(right)
@@ -175,6 +176,18 @@ class KharchaApp(App):
         self.kharcha_amount.text = f"Rs {total:,}"
         self.baqi_amount.text = f"Rs {baqi:,}"
         self.baqi_amount.color = HARA if baqi >= 0 else LAAL
+        for label, bara_font in [(self.balance_amount, 64),
+                                 (self.kharcha_amount, 64),
+                                 (self.baqi_amount, 92)]:
+            lambai = len(label.text)
+            if lambai <= 9:
+                label.font_size = bara_font
+            elif lambai <= 11:
+                label.font_size = bara_font - 16
+            elif lambai <= 13:
+                label.font_size = bara_font - 28
+            else:
+                label.font_size = bara_font - 38
 
     def home_screen(self):
         screen = Screen(name="home")
