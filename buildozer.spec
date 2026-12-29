@@ -5,7 +5,7 @@ package.domain = org.kharcha
 source.dir = .
 source.include_exts = py,png,jpg,kv,atlas,json
 version = 0.1
-requirements = python3,kivy
+requirements = python3,kivy,pyjnius==1.9.0
 orientation = portrait
 fullscreen = 0
 icon.filename = icon.png
