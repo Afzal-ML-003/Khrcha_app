@@ -10,15 +10,23 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: APK banao
-        uses: ArtemSBulgakov/buildozer-action@v1
-        id: buildozer
+      - name: Python lagao
+        uses: actions/setup-python@v5
         with:
-          command: buildozer android debug
-          buildozer_version: stable
+          python-version: "3.10"
+
+      - name: Zaroori cheezein lagao
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y git zip unzip openjdk-17-jdk autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev automake gettext
+          pip install --upgrade pip
+          pip install buildozer "cython==0.29.37"
+
+      - name: APK banao
+        run: yes | buildozer android debug
 
       - name: APK upload karo
         uses: actions/upload-artifact@v4
         with:
           name: KharchaApp-APK
-          path: ${{ steps.buildozer.outputs.filename }}
+          path: bin/*.apk
